@@ -1,0 +1,11 @@
+<section class="banner">
+    {{#each banners}}
+    {{> slide}}
+    {{/each}}
+
+    <div class="indicadores">
+        {{#each banners}}
+        <button class="punto {{#if @first}}activo{{/if}}" data-indice="{{@index}}" aria-label="Cambiar banner"></button>
+        {{/each}}
+    </div>
+</section>
