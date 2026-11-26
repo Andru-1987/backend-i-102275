@@ -25,7 +25,7 @@ form.addEventListener('submit', (e) => {
 
     socket.emit('mensaje', {
         usuario: inputUsuario.value,
-        text: inputTexto.value,
+        texto: inputTexto.value,
     });
 
     inputTexto.value = '';

@@ -1,0 +1,16 @@
+<article class="service-card" data-id="{{_id}}">
+    <h3 data-field="name">{{name}}</h3>
+    <p data-field="description">{{description}}</p>
+    <p>
+        <span data-field="category">{{category}}</span> ·
+        <span data-field="duration">{{duration}}</span> min ·
+        $<span data-field="price">{{price}}</span>
+    </p>
+    <span class="status {{#if available}}status-available{{else}}status-unavailable{{/if}}" data-field="status">
+        {{#if available}}Disponible{{else}}No disponible{{/if}}
+    </span>
+    <button type="button" class="btn btn-outline" data-action="toggle">
+        Cambiar disponibilidad
+    </button>
+</article>
+

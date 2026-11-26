@@ -1,0 +1,116 @@
+<section class="featured-section">
+
+    <div class="section-header">
+        <div>
+            <span class="hero-pill">Panel de administración</span>
+            <h1>Gestión de servicios</h1>
+            <p>Administra tu catálogo y observa los cambios en tiempo real.</p>
+        </div>
+
+        <a href="/" class="btn btn-outline">Volver al inicio</a>
+    </div>
+
+</section>
+
+<!-- Formulario de creación -->
+<section class="steps-section">
+
+    <h2>Crear nuevo servicio</h2>
+
+    <form id="service-form" class="step-card">
+
+        <div>
+            <label for="name">Nombre del servicio</label>
+            <input type="text" id="name" name="name" placeholder="Ej. Limpieza facial profunda" required
+                maxlength="100">
+        </div>
+
+        <div>
+            <label for="description">Descripción</label>
+            <textarea id="description" name="description" placeholder="Describe el servicio..." required
+                maxlength="500"></textarea>
+        </div>
+
+        <div>
+            <label for="category">Categoría</label>
+            <select id="category" name="category" required>
+                <option value="">Seleccionar categoría</option>
+                <option value="Estetica">Estética</option>
+                <option value="Bienestar">Bienestar</option>
+                <option value="Salud">Salud</option>
+                <option value="Otros">Otros</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="duration">Duración (minutos)</label>
+            <input type="number" id="duration" name="duration" min="1" required>
+        </div>
+
+        <div>
+            <label for="price">Precio ($)</label>
+            <input type="number" id="price" name="price" min="0" step="0.01" required>
+        </div>
+
+        <div>
+            <label for="available">Disponibilidad inicial</label>
+            <select id="available" name="available">
+                <option value="true">Disponible</option>
+                <option value="false">No disponible</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn">
+            Crear servicio
+        </button>
+
+        <p id="form-message" role="status"></p>
+
+    </form>
+
+</section>
+
+<!-- Catálogo en tiempo real -->
+<section class="featured-section">
+
+    <div class="section-header">
+        <div>
+            <h2>Catálogo de servicios</h2>
+            <p>Los cambios se sincronizan automáticamente.</p>
+        </div>
+
+        <span id="socket-status" class="status status-available">
+            Conectando...
+        </span>
+    </div>
+
+    <div id="services-container" class="services-grid">
+
+        {{#each services}}
+        {{> service-card}}
+        {{else}}
+        <p id="empty-services">
+            Todavía no hay servicios registrados.
+        </p>
+        {{/each}}
+
+    </div>
+
+</section>
+
+<!-- Template para renderizar cards desde el cliente (el navegador no lo muestra) -->
+<template id="service-card-template">
+    <article class="service-card">
+        <h3 data-field="name"></h3>
+        <p data-field="description"></p>
+        <p>
+            <span data-field="category"></span> ·
+            <span data-field="duration"></span> min ·
+            $<span data-field="price"></span>
+        </p>
+        <span class="status" data-field="status"></span>
+        <button type="button" class="btn btn-outline" data-action="toggle">
+            Cambiar disponibilidad
+        </button>
+    </article>
+</template>

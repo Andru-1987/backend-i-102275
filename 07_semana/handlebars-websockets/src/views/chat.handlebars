@@ -1,0 +1,24 @@
+{{> navbar}}
+
+<main class="chat-page">
+  <section class="chat">
+    <h1>{{titulo}}</h1>
+
+    <ul id="mensajes" class="chat-mensajes">
+      {{#each mensajes}}
+        {{> mensaje}}
+      {{/each}}
+    </ul>
+
+    <form id="form" class="chat-form">
+      <input id="usuario" class="campo-usuario" placeholder="Tu nombre" autocomplete="off" required>
+      <input id="texto" class="campo-texto" placeholder="Escribe un mensaje" autocomplete="off" required>
+      <button>Enviar</button>
+    </form>
+  </section>
+</main>
+
+{{> footer email="contacto@academiacode.com"}}
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/chat.js"></script>

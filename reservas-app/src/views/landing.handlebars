@@ -1,0 +1,61 @@
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-pill">Disponibilidad actualizada al instante</span>
+    <h1>Gestiona y reserva tus servicios sin demoras</h1>
+    <p>
+      Consulta horarios libres, administra tu catálogo y recibe cambios de disponibilidad
+      en vivo sin recargar la página.
+    </p>
+    <div class="hero-cta">
+      <a href="/availability" class="btn btn-primary">Reservar un turno</a>
+      <a href="/services" class="btn btn-outline">Administrar servicios</a>
+    </div>
+  </div>
+
+  <aside class="hero-stats">
+    <div class="stat-box">
+      <span id="landing-available-count" class="stat-number">{{availableCount}}</span>
+      <span class="stat-label">Servicios disponibles ahora</span>
+    </div>
+    <div class="stat-box">
+      <span id="landing-total-count" class="stat-number">{{totalCount}}</span>
+      <span class="stat-label">Servicios en catálogo</span>
+    </div>
+  </aside>
+</section>
+
+<section class="steps-section">
+  <h2>¿Cómo funciona?</h2>
+  <div class="steps-grid">
+    <div class="step-card">
+      <span class="step-number">1</span>
+      <h3>Elige un servicio</h3>
+      <p>Explora el catálogo con precios, duración y estado de disponibilidad en tiempo real.</p>
+    </div>
+    <div class="step-card">
+      <span class="step-number">2</span>
+      <h3>Selecciona horario</h3>
+      <p>Verifica los turnos confirmados y agenda tu fecha desde el panel de disponibilidad.</p>
+    </div>
+    <div class="step-card">
+      <span class="step-number">3</span>
+      <h3>Confirmación inmediata</h3>
+      <p>Todos los clientes conectados ven la actualización al instante mediante WebSockets.</p>
+    </div>
+  </div>
+</section>
+
+<section class="featured-section">
+  <div class="section-header">
+    <h2>Servicios destacados</h2>
+    <a href="/services" class="link-all">Ver catálogo completo &rarr;</a>
+  </div>
+
+  <div id="landing-services-container" class="services-grid">
+    {{#each featuredServices}}
+      {{> service-card}}
+    {{else}}
+      <p>Aún no hay servicios cargados en el sistema.</p>
+    {{/each}}
+  </div>
+</section>

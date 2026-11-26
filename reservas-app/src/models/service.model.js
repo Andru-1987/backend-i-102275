@@ -42,7 +42,7 @@ const serviceSchema = new Schema({
 serviceSchema.pre("validate", function(){
     if (this.name){
         const cleanedName = this.name.replace(/\s+/g ,' ').trim()
-        this.name = cleanedName.chartAt(0).toUpperCase() + cleanedName.slice(1)
+        this.name = cleanedName.charAt(0).toUpperCase() + cleanedName.slice(1)
     }
 })
 
