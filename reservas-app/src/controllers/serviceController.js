@@ -21,8 +21,8 @@ export default class ServiceController {
   };
 
   getById = async (request, response) => {
-    const serviceId = Number(request.params.id);
-    
+    const serviceId = request.params.id;
+
     const serviceItem = await this.servicesService.getServiceById(serviceId);
 
     if (!serviceItem) throw new NotFoundError("Servicio no encontrado");
@@ -44,7 +44,7 @@ export default class ServiceController {
   };
 
   update = async (request, response) => {
-    const serviceId = Number(request.params.id);
+    const serviceId = request.params.id;
     const updatedService = await this.servicesService.updateService(
       serviceId,
       request.body,
@@ -60,7 +60,7 @@ export default class ServiceController {
   };
 
   delete = async (request, response) => {
-    const serviceId = Number(request.params.sid);
+    const serviceId = request.params.id;
     const deletedService = await this.servicesService.deleteService(serviceId);
 
     if (!deletedService) throw new NotFoundError("Servicio no encontrado");

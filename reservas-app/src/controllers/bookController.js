@@ -20,7 +20,7 @@ export default class BookingController {
   };
 
   getById = async (request, response) => {
-    const bookingId = Number(request.params.id);
+    const bookingId = request.params.id;
     const bookingItem = await this.bookignsService.getBookingById(bookingId);
 
     if (!bookingItem) throw new NotFoundError("Reserva no encontrada");

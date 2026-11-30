@@ -52,9 +52,7 @@ export default class BookingsService {
       (item) => item.service === serviceId,
     );
     if (existingService) {
-      console.log(existingService);
       existingService.quantity++;
-      console.log(existingService);
     } else {
       updetedBooking.services.push({
         service: serviceId,
