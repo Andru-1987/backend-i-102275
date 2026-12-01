@@ -63,7 +63,6 @@ export default class ServicesService {
 
   async updateService(id, updatedData) {
     this.validate(updatedData, true);
-    this.servicesRepository.update(id, updatedData);
     return await this.servicesRepository.update(id, updatedData);
   }
 

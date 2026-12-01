@@ -3,82 +3,16 @@
 Fuentes: `08_semana/README.md`, `pre-entrega.md`, `zod.md` contra el código actual de `reservas-app/`.
 Rutas base actuales: `/api/v1/services` y `/api/v1/bookings` (la consigna dice `/api/...`; se mantiene `/v1`, no es cambio disruptivo).
 
-Leyenda: `[ ]` pendiente · `[x]` hecho
-
 ## Estado actual (resumen)
 
 | Requisito de la semana | Estado |
 | --- | --- |
-| Capas `routes -> controllers -> services -> repositories -> DAO -> models` | Hecho (base sólida) |
-| Mongo + Mongoose para services y bookings | Hecho |
-| `BookingModel.services = [{ service: ObjectId ref 'Service', quantity }]` | Hecho (`booking.model.js`) |
 | Filtros / paginación / orden en `GET /services` | Falta (hoy filtra en memoria con `.filter()` y solo `category`/`available`) |
 | Validación con Zod/Joi + middlewares | Falta (no hay `zod` en `package.json`, ni `validators/`, ni `validate.middleware`) |
 | `.populate()` en `GET /bookings/:bid` | Falta (no existe `getByIdPopulated`) |
 | Índice compuesto ESR en `ServiceModel` | Falta |
 | README con ejemplos | Falta (no hay `README.md` dentro de `reservas-app/`) |
 | `.env.example` | Parcial (se llama `env.example`, sin punto; lista variables de FS que ya no se usan) |
-
-## Bugs existentes que bloquean la pre-entrega (arreglar primero)
-
-Estos rompen los endpoints actuales con ObjectId. Sin arreglarlos, nada de lo nuevo funciona.
-
-- [ ] `serviceController.getById` / `update`: usan `Number(request.params.id)`. Con ObjectId da `NaN`. Pasar el id como string.
-- [ ] `serviceController.delete`: lee `request.params.sid` pero la ruta es `/:id`. Unificar nombres de param (`:sid` en services, `:bid` en bookings, como pide la consigna).
-- [ ] `bookController.getById`: mismo `Number(request.params.id)`.
-- [ ] `services.service.updateService`: llama `this.servicesRepository.update(...)` dos veces (la primera sin `await`). Dejar una sola.
-- [ ] `service.model.js` hook `pre("save")`: typo `this.avaible = false` (debe ser `available`). Además `pre("save")` no corre en `findByIdAndUpdate`.
-- [ ] `bookings.mongo.dao.js` `update`: typo `runValitadors` (debe ser `runValidators`), hoy no valida nada.
-- [ ] `bookController.create`: responde con `sendSuccess` (200); debería ser `sendCreated` (201).
-- [ ] `ApiResponse.UPDATED = 204` pero envía body JSON. 204 no admite body. Usar 200.
-- [ ] `bookController.getAll`: lanza `NotFoundError` si la lista está vacía. Una lista vacía debería devolver `200` con `[]`.
-- [ ] `bookController`: typo `bookignsService` (consistencia, no bloqueante).
-
-## Bloque 1: Validación preventiva con Zod (30 pts)
-
-Fuente: README concepto 2, Demo 2, Ejercicio 2, `zod.md`.
-
-- [ ] `npm install zod` y fijar versión en `package.json` (`zod.md` avisa: `invalid_type_error` es Zod 3, en Zod 4 se usa `error`). Confirmar versión instalada.
-- [ ] Crear `src/validators/services.validator.js` con:
-  - [ ] `createServiceSchema` (name min 3, description, duration, price >= 0, category dentro de `allowedCategories`, available boolean). Reusar `allowedCategories` de `config/constants.js`.
-  - [ ] `updateServiceSchema` (parcial, al menos un campo, `.strict()` para rechazar campos extra).
-  - [ ] `queryServicesSchema` (ver Bloque 2).
-  - [ ] `serviceIdParamSchema` (`sid`: ObjectId, regex `^[0-9a-fA-F]{24}$`).
-- [ ] Crear `src/validators/bookings.validator.js` con:
-  - [ ] `createBookingSchema` (clientName, clientEmail email, date, time entero 0..`bookingMaxDuration`).
-  - [ ] `bookingIdParamSchema` (`bid`) y params combinados `bid` + `sid` para `POST /:bid/services/:sid`.
-  - [ ] `quantity` opcional entero >= 1 si se decide aceptarlo (Demo 3 y `zod.md` lo reciben).
-- [ ] Crear `src/middleware/validate.middleware.js` (nota: la carpeta del proyecto es `middleware`, singular) con `validateBody`, `validateParams`, `validateQuery`.
-  - [ ] Express 5: `req.query` es solo lectura. Guardar resultado en `req.validatedQuery`.
-  - [ ] Error uniforme `400` con forma `{ status: 'error', message, payload/errors: [{ field, message }] }`, consistente con `errorHandler.js`.
-- [ ] Decisión de código de error: `ValidationError` hoy es `422`. La consigna exige `400`. Usar `BadRequestError` (400) en el middleware o cambiar `ValidationError` a 400.
-- [ ] Conectar middlewares en las rutas (declarativo, sin lógica en `routes/`):
-  - [ ] `POST /services` -> `validateBody(createServiceSchema)`
-  - [ ] `PUT /services/:sid` -> `validateParams` + `validateBody(updateServiceSchema)`
-  - [ ] `GET /services` -> `validateQuery(queryServicesSchema)`
-  - [ ] `GET /services/:sid`, `DELETE /services/:sid` -> `validateParams`
-  - [ ] `POST /bookings` -> `validateBody(createBookingSchema)`
-  - [ ] `POST /bookings/:bid/services/:sid` -> `validateParams`
-  - [ ] `GET /bookings/:bid` -> `validateParams`
-- [ ] `baseRouter` hoy cablea `get/post` sin middlewares. Extenderlo para aceptar middlewares por ruta (el comentario del archivo ya anticipa un decorador) o declarar las rutas en cada router.
-- [ ] Quitar `ServicesService.validate()` manual (la forma ahora la valida Zod). Dejar en el Service solo reglas de negocio (existe, está disponible).
-- [ ] Limpiar `createBooking` (código comentado) y proteger contra `bookingData` vacío: hoy `clientName.trim()` rompe con 500 si falta el campo.
-
-## Bloque 2: Consultas avanzadas en `GET /services` (30 pts)
-
-Fuente: README concepto 1, Demo 1, Ejercicio 3.
-
-- [ ] `queryServicesSchema` con: `category`, `available` (`z.enum(['true','false']).transform(...)`, NO `z.coerce.boolean()`), `page` (default 1), `limit` (default 10, max 100), `sortBy` (enum `price|duration|name`), `order` (`asc|desc`).
-- [ ] `ServicesService.getServices`: armar `filter` por lista blanca (nunca pasar `req.query` directo, evita inyección NoSQL `?price[$gt]=0`). Aplicar tope de `limit`.
-  - [ ] Mover la lógica de filtro/orden/paginación fuera de rutas (restricción técnica).
-  - [ ] Quitar el `.filter()` en memoria actual.
-- [ ] `ServicesRepository.getPaginated({ filter, page, limit, sortBy, order })` nuevo.
-- [ ] `ServiceMongoDAO.getPaginated`: `find(filter).sort({ [sortBy]: dir, _id: 1 }).skip((page-1)*limit).limit(limit).lean()` + `countDocuments(filter)` en `Promise.all`. Desempate por `_id`.
-- [ ] Respuesta con metadatos: `total`, `page`, `limit`, `totalPages`, `hasPrevPage`, `hasNextPage` junto al listado.
-- [ ] Decidir: paginación manual (`skip`/`limit`) o `mongoose-paginate-v2` (la consigna deja libre; manual evita dependencia y encaja con el DAO).
-- [ ] Índice compuesto ESR en `ServiceModel`: `serviceSchema.index({ category: 1, available: 1, price: 1 })`.
-- [ ] Verificar con `.explain('executionStats')` que usa `IXSCAN` (Ejercicio 3).
-- [ ] Ajustar cualquier consumidor de `getServices` que espere un array: `viewsController` / `socket.services.js` (vistas Handlebars de semana 7) deben leer `services` de la nueva forma.
 
 ## Bloque 3: Relaciones y `populate` en bookings (25 pts)
 
@@ -101,85 +35,18 @@ Fuente: README concepto 4, Ejercicio 1 "Query Quest".
 
 - [ ] Pipeline `aggregate` + `$unwind` + `$group` + `$lookup` para ranking de servicios más reservados. Ejercicio de práctica; la pre-entrega no lo exige.
 
-## Bloque 5: Arquitectura, documentación y repo (15 pts)
-
-- [ ] Crear `reservas-app/README.md` con: ejemplos de filtros/paginación/orden (`?category=spa&available=true&page=2&limit=5&sortBy=price&order=desc`), validaciones por endpoint, cómo consultar una reserva con servicios completos, y ejemplos de errores `400`.
-- [ ] Renombrar `env.example` a `.env.example`. Dejar solo `PORT`, `NODE_ENV`, `URI_MONGO_DB` (quitar `SERVICES_DB_PATH` / `BOOKINGS_DB_PATH` si ya no hay persistencia por archivos). Sin credenciales reales.
-- [ ] `.gitignore`: verificar que `node_modules` y `.env` estén cubiertos (el `.gitignore` visible está en la raíz del repo, confirmar que cubre `reservas-app/`; hoy ignora también `reservas-app-dev`). Correr `git status` antes de subir.
-- [ ] Actualizar `scripts/test_happy.sh` y `test_errors.sh` con casos de paginación, `400` de validación y `GET /bookings/:bid` populado.
-- [ ] Probar todo en Postman/Insomnia.
-- [ ] Revisar que ningún `req`/`res` entre al DAO ni al Service.
-- [ ] Entregable: link a repo público de GitHub.
-
 ## Orden de trabajo sugerido
 
-1. Bugs existentes (sección arriba). Commit: `fix: ...`
 2. Bloque 1 (Zod + middlewares), sin tocar aún queries.
 3. Bloque 2 (paginación + índice).
 4. Bloque 3 (populate).
 5. Bloque 5 (README, `.env.example`, auditoría).
-
-## Puntos abiertos
-
-- Zod vs Joi: la consigna deja libre. Se asume Zod (el material de la semana lo usa).
-- `ValidationError` 422 vs 400: la consigna exige 400 para datos inválidos.
-- Si `quantity` se acepta en el body de `POST /bookings/:bid/services/:sid` o se mantiene fijo en 1 (hoy fijo en 1).
-- La semana 8 marca fuera de alcance las vistas Handlebars/Socket.io, pero siguen consumiendo `servicesService`: revisar que no se rompan al cambiar la forma de respuesta.
 
 ---
 
 ## CODING TIME
 
 Código para ir pegando a medida que avanza la clase. Rutas relativas a `reservas-app/`. Seguir el orden: cada paso deja la app funcionando.
-
-### Paso 0: Arreglar bugs existentes
-
-```diff
-// src/controllers/serviceController.js
--    const serviceId = Number(request.params.id);
-+    const serviceId = request.params.sid;          // getById, update y delete
-```
-
-```diff
-// src/controllers/bookController.js
--    const bookingId = Number(request.params.id);
-+    const bookingId = request.params.bid;           // getById
-
-   getAll = async (request, response) => {
-     const bookings = await this.bookignsService.getBookings();
--    if (!bookings || bookings.length === 0)
--      throw new NotFoundError("No se encontraron reservas");
-     return ApiResponse.sendSuccess(response, bookings, "Reservas obtenidas correctamente");
-
-   create = async (request, response) => {
-     const newBooking = await this.bookignsService.createBooking(request.body)
--    return ApiResponse.sendSuccess(response, newBooking, "Reserva creada correctamente")
-+    return ApiResponse.sendCreated(response, newBooking, "Reserva creada correctamente")
-```
-
-```diff
-// src/services/services.service.js  (updateService: una sola llamada)
--    this.servicesRepository.update(id, updatedData);
-     return await this.servicesRepository.update(id, updatedData);
-```
-
-```diff
-// src/models/service.model.js
--        this.avaible = false
-+        this.available = false
-```
-
-```diff
-// src/dao/bookings.mongo.dao.js
--            { new: true, runValitadors: true }
-+            { new: true, runValidators: true }
-```
-
-```diff
-// src/utils/apiResponse.js   (204 no admite body)
--        UPDATED: 204,
-+        UPDATED: 200,
-```
 
 ### Paso 1: Instalar Zod y crear los esquemas
 
@@ -505,67 +372,4 @@ async addServiceToBooking(bookingId, serviceId, quantity = 1) {
 }
 ```
 
-Probar:
 
-```bash
-# reserva con servicios completos
-http GET :3000/api/v1/bookings/<bid>
-# respuesta esperada: payload.services[0].service = { name, price, category, ... }
-```
-
-### Paso 6: `.env.example`, README y auditoría
-
-```bash
-git mv env.example .env.example 2>/dev/null || mv env.example .env.example
-```
-
-```dotenv
-# .env.example
-PORT=3000
-NODE_ENV=development
-URI_MONGO_DB=mongodb://127.0.0.1:27017/reservas
-```
-
-Casos para `scripts/test_errors.sh` (todos deben dar 400):
-
-```bash
-http GET  :3000/api/v1/services limit==1000                       # supera el tope
-http GET  :3000/api/v1/services available==maybe                  # enum inválido
-http GET  :3000/api/v1/services 'price[$gt]'==0                   # intento de inyección NoSQL (clave desconocida: ignorada, no llega a Mongo)
-http GET  :3000/api/v1/services/123                               # ObjectId inválido
-http POST :3000/api/v1/services name=ab                           # faltan campos y nombre corto
-http PUT  :3000/api/v1/services/<sid>                             # body vacío
-http POST :3000/api/v1/bookings clientName=Ana clientEmail=nope   # email inválido
-http POST :3000/api/v1/bookings/123/services/456                  # ids inválidos
-```
-
-Casos felices:
-
-```bash
-http GET :3000/api/v1/services category==spa available==true page==1 limit==5 sortBy==price order==desc
-http POST :3000/api/v1/bookings clientName=Ana clientEmail=ana@mail.com date=2026-12-01 time:=600
-http POST :3000/api/v1/bookings/<bid>/services/<sid>
-http GET :3000/api/v1/bookings/<bid>
-```
-
-Estructura mínima del `README.md` a escribir:
-
-```markdown
-# Reservas App
-## Instalación y variables de entorno
-## Consultar servicios: filtros, paginación y orden
-  - tabla de query params (defaults y límites) + ejemplo de respuesta con `pagination`
-## Validaciones por endpoint
-  - tabla: endpoint -> esquema -> ejemplo de error 400
-## Consultar una reserva con sus servicios completos (populate)
-## Arquitectura en capas
-```
-
-Auditoría final:
-
-```bash
-git status                       # .env y node_modules NO deben aparecer
-git ls-files | grep -E "\.env$|node_modules"   # debe quedar vacío
-```
-
-> Nota: `ValidationError` (422) queda sin uso en `ServicesService` tras el Paso 3. Si no lo usás en otro lado, podés borrarlo o dejarlo para reglas de negocio futuras.

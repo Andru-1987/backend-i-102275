@@ -1,35 +1,35 @@
 export default class ApiReponse {
-    static #STATUS_CODES = Object.freeze({
-        OK: 200,
-        CREATED: 201,
-        UPDATED: 204,
-        DELETED: 200,
-        ASYNC_REQUEST: 202
+  static #STATUS_CODES = Object.freeze({
+    OK: 200,
+    CREATED: 201,
+    UPDATED: 200,
+    DELETED: 200,
+    ASYNC_REQUEST: 202
+  })
+
+  static #send(response, statusCode, payload, message) {
+    return response.status(statusCode).json({
+      status: 'success',
+      ...(message && { message: message }),
+      payload: payload
     })
+  }
 
-    static #send(response, statusCode, payload, message) {
-        return response.status(statusCode).json({
-            status: 'success',
-            ...(message && { message: message }),
-            payload: payload
-        })
+
+  static #sender(statusCode) {
+    return (response, payload, message) => {
+      return this.#send(response, statusCode, payload, message)
     }
+  }
 
+  static sendSuccess = this.#sender(this.#STATUS_CODES.OK)
 
-    static #sender(statusCode) {
-        return (response, payload, message) => {
-            return this.#send(response, statusCode, payload, message)
-        }
-    }
+  static sendCreated = this.#sender(this.#STATUS_CODES.CREATED)
 
-    static sendSuccess = this.#sender(this.#STATUS_CODES.OK)
+  static sendUpdated = this.#sender(this.#STATUS_CODES.UPDATED)
 
-    static sendCreated = this.#sender(this.#STATUS_CODES.CREATED)
+  static sendDeleted = this.#sender(this.#STATUS_CODES.DELETED)
 
-    static sendUpdated = this.#sender(this.#STATUS_CODES.UPDATED)
-
-    static sendDeleted = this.#sender(this.#STATUS_CODES.DELETED)
-
-    static sendAsyncRequest = this.#sender(this.#STATUS_CODES.ASYNC_REQUEST)
+  static sendAsyncRequest = this.#sender(this.#STATUS_CODES.ASYNC_REQUEST)
 
 }

@@ -8,10 +8,6 @@ export default class BookingController {
 
   getAll = async (request, response) => {
     const bookings = await this.bookignsService.getBookings();
-
-    if (!bookings || bookings.length === 0)
-      throw new NotFoundError("No se encontraron reservas");
-
     return ApiResponse.sendSuccess(
       response,
       bookings,
@@ -34,7 +30,7 @@ export default class BookingController {
 
   create = async (request, response) => {
     const newBooking = await this.bookignsService.createBooking(request.body)
-    return ApiResponse.sendSuccess(response, newBooking, "Reserva creada correctamente")
+    return ApiResponse.sendCreated(response, newBooking, "Reserva creada correctamente")
   };
 
   addServiceToBooking = async (request, response) => {
