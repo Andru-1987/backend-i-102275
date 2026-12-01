@@ -3,11 +3,17 @@ import { Router } from 'express'
 /**
  * Incorporacion futura de patron de decorador para agregar middlewares a las rutas
  */
-export default function baseRouter(controller, router = new Router()) {
+
+
+export default function baseRouter(
+    controller,
+    { param = 'id', getAll = [], getById = [], create = [] } = {}, //middlewares,
+    router = new Router()
+) {
     router
-        .get('/', controller.getAll)
-        .get('/:id', controller.getById)
-        .post('/', controller.create)
-        
+        .get('/', ...getAll, controller.getAll)
+        .get(`/:${param}`, ...getById, controller.getById)
+        .post('/', ...create, controller.create)
+
     return router
 }   

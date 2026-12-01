@@ -1,6 +1,5 @@
 // manejarlo directamente desde la base de datos -> joins con nuestros servicios.
 
-
 const allowedCategories = [
     'masajes',
     'peluqueria',
