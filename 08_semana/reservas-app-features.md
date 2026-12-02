@@ -11,6 +11,7 @@ Rutas base actuales: `/api/v1/services` y `/api/v1/bookings` (la consigna dice `
 | Validación con Zod/Joi + middlewares | Falta (no hay `zod` en `package.json`, ni `validators/`, ni `validate.middleware`) |
 | `.populate()` en `GET /bookings/:bid` | Falta (no existe `getByIdPopulated`) |
 | Índice compuesto ESR en `ServiceModel` | Falta |
+| Agregación: ranking de servicios (opcional) | Falta |
 | README con ejemplos | Falta (no hay `README.md` dentro de `reservas-app/`) |
 | `.env.example` | Parcial (se llama `env.example`, sin punto; lista variables de FS que ya no se usan) |
 
@@ -33,7 +34,13 @@ Fuente: README concepto 3, Demo 3, Ejercicio 3.
 
 Fuente: README concepto 4, Ejercicio 1 "Query Quest".
 
-- [ ] Pipeline `aggregate` + `$unwind` + `$group` + `$lookup` para ranking de servicios más reservados. Ejercicio de práctica; la pre-entrega no lo exige.
+Uso: reportes sobre `bookings` + `services` resueltos en MongoDB, sin traer registros a Node.js.
+
+- [ ] Ranking de demanda: `GET /api/v1/bookings/stats/top-services?limit=N`.
+- [ ] Pipeline: `$match` (excluye `cancelled`) + `$unwind` + `$group` + `$sort` + `$limit` + `$lookup` + `$project`.
+- [ ] Validar `limit` con Zod (1 a 20, default 5) vía `validateQuery`.
+- [ ] La ruta `/stats/top-services` debe registrarse ANTES de `/:bid`. Si no, `bookingIdParamSchema` la rechaza con 400 ("stats" no es ObjectId).
+- [ ] Opcional: métricas de ingresos por categoría (`$multiply` de `quantity` por `price` actual, agrupado por `category`).
 
 ## Orden de trabajo sugerido
 
@@ -41,6 +48,7 @@ Fuente: README concepto 4, Ejercicio 1 "Query Quest".
 3. Bloque 2 (paginación + índice).
 4. Bloque 3 (populate).
 5. Bloque 5 (README, `.env.example`, auditoría).
+6. Bloque 4 (opcional, agregaciones), después de Zod y populate.
 
 ---
 
@@ -372,4 +380,127 @@ async addServiceToBooking(bookingId, serviceId, quantity = 1) {
 }
 ```
 
+### Paso 6: Agregación, ranking de servicios más reservados (opcional)
 
+```javascript
+// src/validators/bookings.validator.js  (agregar)
+export const topServicesQuerySchema = z.object({
+    limit: z.coerce
+        .number('limit debe ser un número')
+        .int('limit debe ser un entero')
+        .min(1, 'limit debe ser al menos 1')
+        .max(20, 'limit no puede superar 20')
+        .default(5)
+})
+```
+
+```javascript
+// src/dao/bookings.mongo.dao.js  (agregar método)
+async getTopBookedServices(limit = 5) {
+    return await BookingModel.aggregate([
+        { $match: { status: { $ne: 'cancelled' } } },
+        { $unwind: '$services' },
+        {
+            $group: {
+                _id: '$services.service',
+                totalQuantity: { $sum: '$services.quantity' },
+                bookingsCount: { $sum: 1 }
+            }
+        },
+        { $sort: { totalQuantity: -1, bookingsCount: -1, _id: 1 } },   // _id desempata
+        { $limit: limit },
+        {
+            $lookup: {
+                from: 'services',
+                localField: '_id',
+                foreignField: '_id',
+                as: 'serviceInfo'
+            }
+        },
+        { $unwind: '$serviceInfo' },
+        {
+            $project: {
+                _id: 0,
+                serviceId: { $toString: '$_id' },
+                name: '$serviceInfo.name',
+                category: '$serviceInfo.category',
+                totalQuantity: 1,
+                bookingsCount: 1
+            }
+        }
+    ])
+}
+```
+
+```javascript
+// src/repositories/bookings.repository.js  (agregar método)
+async getTopBookedServices(limit) {
+    return await this.bookingsDAO.getTopBookedServices(limit)
+}
+```
+
+```javascript
+// src/services/bookings.service.js  (agregar método)
+async getTopBookedServices(limit = 5) {
+    const safeLimit = Math.min(20, Math.max(1, Number(limit) || 5))
+    return await this.bookingsRepository.getTopBookedServices(safeLimit)
+}
+```
+
+```javascript
+// src/controllers/bookController.js  (agregar método)
+getTopServices = async (request, response) => {
+    const topServices = await this.bookingsService.getTopBookedServices(request.validatedQuery.limit)
+    return ApiResponse.sendSuccess(response, topServices, 'Ranking de servicios obtenido')
+}
+```
+
+`baseRouter` registra `/:bid` internamente, así que la ruta de stats se define en un router previo que se pasa como tercer argumento (ya lo soporta). Reemplazar `booking.router.js` del Paso 3 por:
+
+```javascript
+// src/routes/booking.router.js
+import { Router } from 'express'
+import baseRouter from '../routes/baseRouter.js'
+import BookingController from '../controllers/bookController.js'
+import { bookingsService } from '../services/index.js'
+import { validateBody, validateParams, validateQuery } from '../middleware/validate.middleware.js'
+import {
+    createBookingSchema, bookingIdParamSchema, bookingServiceParamsSchema, topServicesQuerySchema
+} from '../validators/bookings.validator.js'
+
+const bookingController = new BookingController(bookingsService)
+
+const router = new Router()
+router.get('/stats/top-services', validateQuery(topServicesQuerySchema), bookingController.getTopServices)  // antes de /:bid
+
+export default baseRouter(bookingController, {
+    param: 'bid',
+    getById: [validateParams(bookingIdParamSchema)],
+    create: [validateBody(createBookingSchema)]
+}, router)
+    .post('/:bid/services/:sid', validateParams(bookingServiceParamsSchema), bookingController.addServiceToBooking)
+```
+
+Consumo:
+
+```http
+GET /api/v1/bookings/stats/top-services?limit=2
+```
+
+Respuesta (con los datos de `seed.js`):
+
+```json
+{
+  "status": "success",
+  "message": "Ranking de servicios obtenido",
+  "payload": [
+    { "serviceId": "674c1a2b3c4d5e6f7a8b9c01", "name": "Masaje descontracturante", "category": "masajes", "totalQuantity": 3, "bookingsCount": 2 },
+    { "serviceId": "674c1a2b3c4d5e6f7a8b9c02", "name": "Corte y styling", "category": "peluqueria", "totalQuantity": 2, "bookingsCount": 1 }
+  ]
+}
+```
+
+Notas:
+- `$toString` en `serviceId` devuelve string, consistente con el resto de la API (el DAO normaliza ids a string).
+- `$unwind` sobre `serviceInfo` descarta servicios borrados; es el comportamiento esperado para un ranking.
+- Si `limit` es inválido, responde 400 con `payload` por campo, igual que el resto de validaciones.
