@@ -16,9 +16,10 @@ export default class BookingController {
   };
 
   getById = async (request, response) => {
-    const bookingId = request.params.id;
-    const bookingItem = await this.bookignsService.getBookingById(bookingId);
 
+    console.log(request.params.bid)
+    const bookingItem = await this.bookignsService.getBookingById(request.params.bid);
+    
     if (!bookingItem) throw new NotFoundError("Reserva no encontrada");
 
     return ApiResponse.sendSuccess(

@@ -6,6 +6,7 @@ export default class ServiceController {
     this.servicesService = servicesService;
   }
 
+  /* Vamos a paginar la respuesta
   getAll = async (request, response) => {
     const { category, available } = request.query;
     const services = await this.servicesService.getServices({
@@ -19,6 +20,13 @@ export default class ServiceController {
       "Servicios obtenidos correctamente",
     );
   };
+*/
+
+  getAll = async (request,response) => {
+    const result = await this.servicesService.getPaginated(request.validatedQuery)
+    return ApiResponse.sendSuccess(response,result,"Servicios obtenidos correctamente")
+  }
+
 
   getById = async (request, response) => {
     const serviceId = request.params.id;

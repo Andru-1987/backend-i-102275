@@ -20,5 +20,8 @@ export default class ServicesRepository {
   async delete(id) {
     return await this.servicesDAO.delete(id);
   }
-  
+
+  async getPaginated(options){
+    return await this.servicesDAO.getPaginated(options)
+  }
 }

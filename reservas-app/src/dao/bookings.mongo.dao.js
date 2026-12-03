@@ -8,7 +8,9 @@ export default class BookingMongoDAO {
 
     return {
       ...normalized,
-      services: (normalized.services ?? []).map(item => ({ ...item, service: String(item.service) }))
+      services: (normalized.services ?? []).map(item => ({
+        ...item,
+        service: item.service?._id ? normalizeDoc(item.service) : String(item.service) }))
     }
   }
 
@@ -22,6 +24,14 @@ export default class BookingMongoDAO {
     const doc = await BookingModel.findById(id).lean()
     return this.#normalizeBookings(doc)
   }
+
+  async getByIdPopulated(id){
+    if (!isValidId(id)) return null
+    const doc = await BookingModel.findById(id).populate('services.service').lean()
+    return this.#normalizeBookings(doc)
+  }
+
+
   async create(bookingData) {
     const createdBooking = await BookingModel.create(bookingData)
     return createdBooking.toObject()

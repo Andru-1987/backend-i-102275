@@ -9,9 +9,16 @@ export default class BookingsService {
   async getBookings() {
     return await this.bookingsRepository.getAll();
   }
+  /* Vamos a reemplazarlo por un populate
   async getBookingById(id) {
     return await this.bookingsRepository.getById(id);
   }
+  */
+  async getBookingById(id) {
+    return await this.bookingsRepository.getByIdPopulated(id);
+  }
+
+  
   async createBooking({ clientName, clientEmail, date, time }) {
 
     return await this.bookingsRepository.create({ clientName, clientEmail, date, time, status: 'pending', services: [] });

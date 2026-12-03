@@ -1,32 +1,402 @@
 [
-  { "name": "masaje descontracturante", "description": "Sesión intensiva de espalda y cuello.", "duration": 60, "price": 15000, "categoryIndex": 0, "available": true },
-  { "name": "masaje relajante con piedras calientes", "description": "Terapia térmica corporal completa.", "duration": 75, "price": 19500, "categoryIndex": 0, "available": true },
-  { "name": "drenaje linfático manual", "description": "Masaje suave para reducir retención de líquidos.", "duration": 60, "price": 16000, "categoryIndex": 0, "available": true },
-  { "name": "reflexología podal", "description": "Estimulación de puntos reflejos en pies.", "duration": 45, "price": 11000, "categoryIndex": 0, "available": true },
-  { "name": "masaje deportivo pre-competencia", "description": "Activación muscular profunda.", "duration": 50, "price": 14500, "categoryIndex": 0, "available": true },
-  { "name": "masaje cervical express", "description": "Alivio rápido de tensión en hombros.", "duration": 30, "price": 8500, "categoryIndex": 0, "available": true },
-  { "name": "corte y styling femenino", "description": "Corte personalizado con lavado y brushing.", "duration": 60, "price": 12000, "categoryIndex": 1, "available": true },
-  { "name": "corte masculino clásico", "description": "Corte a tijera y máquina con terminación.", "duration": 30, "price": 7500, "categoryIndex": 1, "available": true },
-  { "name": "coloración global sin amoníaco", "description": "Tintura completa con baño de brillo.", "duration": 120, "price": 28000, "categoryIndex": 1, "available": true },
-  { "name": "balayage e iluminación", "description": "Degradé natural con matización.", "duration": 180, "price": 42000, "categoryIndex": 1, "available": true },
-  { "name": "shock de keratina", "description": "Tratamiento antifrizz y reconstrucción capilar.", "duration": 90, "price": 24000, "categoryIndex": 1, "available": true },
-  { "name": "nutrición capilar profunda", "description": "Máscara hidratante con vapor ozono.", "duration": 45, "price": 10500, "categoryIndex": 1, "available": true },
-  { "name": "peinado recogido para eventos", "description": "Peinado de fiesta con fijación duradera.", "duration": 60, "price": 16500, "categoryIndex": 1, "available": true },
-  { "name": "limpieza facial profunda", "description": "Extracción de impurezas, punta de diamante y máscara.", "duration": 60, "price": 14000, "categoryIndex": 2, "available": true },
-  { "name": "peeling químico renovador", "description": "Exfoliación controlada para manchas y textura.", "duration": 45, "price": 17500, "categoryIndex": 2, "available": true },
-  { "name": "hidratación facial con ácido hialurónico", "description": "Shock de luminosidad y firmeza.", "duration": 50, "price": 15500, "categoryIndex": 2, "available": true },
-  { "name": "radiofrecuencia facial tensor", "description": "Estimulación de colágeno sin cirugía.", "duration": 40, "price": 18000, "categoryIndex": 2, "available": true },
-  { "name": "dermaplaning facial", "description": "Exfoliación física superficial con bisturí estéril.", "duration": 45, "price": 13500, "categoryIndex": 2, "available": true },
-  { "name": "manicuria semipermanente", "description": "Limado, cutículas y esmaltado UV.", "duration": 50, "price": 9000, "categoryIndex": 3, "available": true },
-  { "name": "kapping gel en uñas naturales", "description": "Baño de gel fortalecedor + color.", "duration": 60, "price": 11500, "categoryIndex": 3, "available": true },
-  { "name": "uñas esculpidas en soft gel", "description": "Extensión natural con diseño básico.", "duration": 90, "price": 16000, "categoryIndex": 3, "available": true },
-  { "name": "pedicuria spa completa", "description": "Exfoliación, hidratación y esmaltado.", "duration": 60, "price": 12500, "categoryIndex": 3, "available": true },
-  { "name": "perfilado y laminado de cejas", "description": "Diseño según visagismo + fijación.", "duration": 45, "price": 10000, "categoryIndex": 2, "available": true },
-  { "name": "lifting y tinte de pestañas", "description": "Curvatura natural desde la raíz.", "duration": 60, "price": 13000, "categoryIndex": 2, "available": true },
-  { "name": "depilación definitiva pierna entera", "description": "Tecnología láser soprano indolora.", "duration": 40, "price": 19000, "categoryIndex": 3, "available": true },
-  { "name": "circuito hídrico y sauna", "description": "Acceso libre a hidromasaje y sauna seco.", "duration": 90, "price": 21000, "categoryIndex": 0, "available": true },
-  { "name": "ritual spa pareja", "description": "Masaje simultáneo + infusión aromática.", "duration": 80, "price": 34000, "categoryIndex": 0, "available": false },
-  { "name": "alisado definitivo sin formol", "description": "Lacio perfecto hasta por 4 meses.", "duration": 150, "price": 32000, "categoryIndex": 1, "available": false },
-  { "name": "mesoterapia virtual facial", "description": "Penetración de activos sin agujas.", "duration": 50, "price": 20000, "categoryIndex": 2, "available": false },
-  { "name": "evaluación estética inicial", "description": "Consulta de diagnóstico personalizada sin cargo.", "duration": 20, "price": 0, "categoryIndex": 2, "available": true }
+  {
+    "name": "masaje descontracturante",
+    "description": "Sesión intensiva de espalda y cuello.",
+    "duration": 60,
+    "price": 15000,
+    "category": "masajes",
+    "available": true
+  },
+  {
+    "name": "masaje relajante con piedras calientes",
+    "description": "Terapia térmica corporal completa.",
+    "duration": 75,
+    "price": 19500,
+    "category": "masajes",
+    "available": true
+  },
+  {
+    "name": "drenaje linfático manual",
+    "description": "Masaje suave para reducir retención de líquidos.",
+    "duration": 60,
+    "price": 16000,
+    "category": "masajes",
+    "available": true
+  },
+  {
+    "name": "reflexología podal",
+    "description": "Estimulación de puntos reflejos en pies.",
+    "duration": 45,
+    "price": 11000,
+    "category": "masajes",
+    "available": true
+  },
+  {
+    "name": "masaje deportivo pre-competencia",
+    "description": "Activación muscular profunda.",
+    "duration": 50,
+    "price": 14500,
+    "category": "masajes",
+    "available": true
+  },
+  {
+    "name": "masaje cervical express",
+    "description": "Alivio rápido de tensión en hombros.",
+    "duration": 30,
+    "price": 8500,
+    "category": "masajes",
+    "available": true
+  },
+  {
+    "name": "corte y styling femenino",
+    "description": "Corte personalizado con lavado y brushing.",
+    "duration": 60,
+    "price": 12000,
+    "category": "peluqueria",
+    "available": true
+  },
+  {
+    "name": "corte masculino clásico",
+    "description": "Corte a tijera y máquina con terminación.",
+    "duration": 30,
+    "price": 7500,
+    "category": "peluqueria",
+    "available": true
+  },
+  {
+    "name": "coloración global sin amoníaco",
+    "description": "Tintura completa con baño de brillo.",
+    "duration": 120,
+    "price": 28000,
+    "category": "peluqueria",
+    "available": true
+  },
+  {
+    "name": "balayage e iluminación",
+    "description": "Degradé natural con matización.",
+    "duration": 180,
+    "price": 42000,
+    "category": "peluqueria",
+    "available": true
+  },
+  {
+    "name": "shock de keratina",
+    "description": "Tratamiento antifrizz y reconstrucción capilar.",
+    "duration": 90,
+    "price": 24000,
+    "category": "peluqueria",
+    "available": true
+  },
+  {
+    "name": "nutrición capilar profunda",
+    "description": "Máscara hidratante con vapor ozono.",
+    "duration": 45,
+    "price": 10500,
+    "category": "peluqueria",
+    "available": true
+  },
+  {
+    "name": "peinado recogido para eventos",
+    "description": "Peinado de fiesta con fijación duradera.",
+    "duration": 60,
+    "price": 16500,
+    "category": "peluqueria",
+    "available": true
+  },
+  {
+    "name": "limpieza facial profunda",
+    "description": "Extracción de impurezas, punta de diamante y máscara.",
+    "duration": 60,
+    "price": 14000,
+    "category": "estetica",
+    "available": true
+  },
+  {
+    "name": "peeling químico renovador",
+    "description": "Exfoliación controlada para manchas y textura.",
+    "duration": 45,
+    "price": 17500,
+    "category": "estetica",
+    "available": true
+  },
+  {
+    "name": "hidratación facial con ácido hialurónico",
+    "description": "Shock de luminosidad y firmeza.",
+    "duration": 50,
+    "price": 15500,
+    "category": "estetica",
+    "available": true
+  },
+  {
+    "name": "radiofrecuencia facial tensor",
+    "description": "Estimulación de colágeno sin cirugía.",
+    "duration": 40,
+    "price": 18000,
+    "category": "estetica",
+    "available": true
+  },
+  {
+    "name": "dermaplaning facial",
+    "description": "Exfoliación física superficial con bisturí estéril.",
+    "duration": 45,
+    "price": 13500,
+    "category": "estetica",
+    "available": true
+  },
+  {
+    "name": "manicuria semipermanente",
+    "description": "Limado, cutículas y esmaltado UV.",
+    "duration": 50,
+    "price": 9000,
+    "category": "estetica",
+    "available": true
+  },
+  {
+    "name": "kapping gel en uñas naturales",
+    "description": "Baño de gel fortalecedor + color.",
+    "duration": 60,
+    "price": 11500,
+    "category": "estetica",
+    "available": true
+  },
+  {
+    "name": "uñas esculpidas en soft gel",
+    "description": "Extensión natural con diseño básico.",
+    "duration": 90,
+    "price": 16000,
+    "category": "estetica",
+    "available": true
+  },
+  {
+    "name": "pedicuria spa completa",
+    "description": "Exfoliación, hidratación y esmaltado.",
+    "duration": 60,
+    "price": 12500,
+    "category": "estetica",
+    "available": true
+  },
+  {
+    "name": "perfilado y laminado de cejas",
+    "description": "Diseño según visagismo + fijación.",
+    "duration": 45,
+    "price": 10000,
+    "category": "estetica",
+    "available": true
+  },
+  {
+    "name": "lifting y tinte de pestañas",
+    "description": "Curvatura natural desde la raíz.",
+    "duration": 60,
+    "price": 13000,
+    "category": "estetica",
+    "available": true
+  },
+  {
+    "name": "depilación definitiva pierna entera",
+    "description": "Tecnología láser soprano.",
+    "duration": 40,
+    "price": 19000,
+    "category": "estetica",
+    "available": true
+  },
+  {
+    "name": "circuito hídrico y sauna",
+    "description": "Acceso libre a hidromasaje y sauna seco.",
+    "duration": 90,
+    "price": 21000,
+    "category": "spa",
+    "available": true
+  },
+  {
+    "name": "ritual spa pareja",
+    "description": "Masaje simultáneo + infusión aromática.",
+    "duration": 80,
+    "price": 34000,
+    "category": "spa",
+    "available": false
+  },
+  {
+    "name": "alisado definitivo sin formol",
+    "description": "Lacio perfecto hasta por 4 meses.",
+    "duration": 150,
+    "price": 32000,
+    "category": "peluqueria",
+    "available": false
+  },
+  {
+    "name": "mesoterapia virtual facial",
+    "description": "Penetración de activos sin agujas.",
+    "duration": 50,
+    "price": 20000,
+    "category": "estetica",
+    "available": false
+  },
+  {
+    "name": "evaluación estética inicial",
+    "description": "Consulta de diagnóstico personalizada sin cargo.",
+    "duration": 20,
+    "price": 0,
+    "category": "estetica",
+    "available": true
+  },
+  {
+    "name": "masaje relajante cuerpo completo",
+    "description": "Masaje integral con aceites esenciales.",
+    "duration": 60,
+    "price": 17000,
+    "category": "masajes",
+    "available": true
+  },
+  {
+    "name": "masaje con aromaterapia",
+    "description": "Masaje suave acompañado de aceites aromáticos.",
+    "duration": 50,
+    "price": 15500,
+    "category": "masajes",
+    "available": true
+  },
+  {
+    "name": "masaje craneofacial",
+    "description": "Técnicas manuales para relajar rostro y cuero cabelludo.",
+    "duration": 30,
+    "price": 9000,
+    "category": "masajes",
+    "available": true
+  },
+  {
+    "name": "baño de inmersión aromático",
+    "description": "Experiencia de relajación con sales y esencias.",
+    "duration": 40,
+    "price": 12000,
+    "category": "spa",
+    "available": true
+  },
+  {
+    "name": "exfoliación corporal",
+    "description": "Renovación superficial de la piel e hidratación.",
+    "duration": 50,
+    "price": 14500,
+    "category": "spa",
+    "available": true
+  },
+  {
+    "name": "envoltura corporal hidratante",
+    "description": "Tratamiento corporal con activos nutritivos.",
+    "duration": 60,
+    "price": 18000,
+    "category": "spa",
+    "available": true
+  },
+  {
+    "name": "brushing profesional",
+    "description": "Secado y modelado con terminación profesional.",
+    "duration": 40,
+    "price": 8500,
+    "category": "peluqueria",
+    "available": true
+  },
+  {
+    "name": "tratamiento botox capilar",
+    "description": "Tratamiento cosmético para mejorar la apariencia del cabello.",
+    "duration": 90,
+    "price": 22000,
+    "category": "peluqueria",
+    "available": true
+  },
+  {
+    "name": "corte de flequillo",
+    "description": "Diseño y mantenimiento personalizado de flequillo.",
+    "duration": 20,
+    "price": 4500,
+    "category": "peluqueria",
+    "available": true
+  },
+  {
+    "name": "entrenamiento funcional personalizado",
+    "description": "Sesión individual de entrenamiento funcional.",
+    "duration": 60,
+    "price": 14000,
+    "category": "fitness",
+    "available": true
+  },
+  {
+    "name": "evaluación física integral",
+    "description": "Análisis inicial de movilidad, fuerza y condición física.",
+    "duration": 30,
+    "price": 8000,
+    "category": "fitness",
+    "available": true
+  },
+  {
+    "name": "clase de stretching",
+    "description": "Rutina guiada de movilidad y flexibilidad.",
+    "duration": 45,
+    "price": 9500,
+    "category": "fitness",
+    "available": true
+  },
+  {
+    "name": "yoga integral",
+    "description": "Práctica de posturas, respiración y relajación.",
+    "duration": 60,
+    "price": 11000,
+    "category": "yoga",
+    "available": true
+  },
+  {
+    "name": "yoga para principiantes",
+    "description": "Clase introductoria de posturas y técnicas básicas.",
+    "duration": 50,
+    "price": 9500,
+    "category": "yoga",
+    "available": true
+  },
+  {
+    "name": "meditación guiada",
+    "description": "Práctica de atención plena y respiración consciente.",
+    "duration": 30,
+    "price": 7000,
+    "category": "yoga",
+    "available": true
+  },
+  {
+    "name": "asesoramiento de imagen personal",
+    "description": "Orientación sobre estilo, colores y presentación personal.",
+    "duration": 60,
+    "price": 18000,
+    "category": "otros",
+    "available": true
+  },
+  {
+    "name": "consultoría de cuidado personal",
+    "description": "Recomendaciones personalizadas de rutinas de cuidado.",
+    "duration": 30,
+    "price": 8500,
+    "category": "otros",
+    "available": true
+  },
+  {
+    "name": "masaje de piernas cansadas",
+    "description": "Masaje circulatorio suave enfocado en piernas y pies.",
+    "duration": 45,
+    "price": 12500,
+    "category": "masajes",
+    "available": true
+  },
+  {
+    "name": "clase de pilates individual",
+    "description": "Entrenamiento personalizado de control postural y fuerza.",
+    "duration": 50,
+    "price": 13000,
+    "category": "fitness",
+    "available": true
+  },
+  {
+    "name": "clase de yoga restaurativo",
+    "description": "Práctica suave enfocada en respiración, descanso y movilidad.",
+    "duration": 60,
+    "price": 11500,
+    "category": "yoga",
+    "available": true
+  }
 ]

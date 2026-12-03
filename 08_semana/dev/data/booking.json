@@ -1,106 +1,145 @@
+
 [
   {
+    "clientName": "María González",
+    "clientEmail": "maria.gonzalez@gmail.com",
+    "date": "2026-12-04T00:00:00.000Z",
+    "time": 540,
+    "status": "confirmed",
+    "services": [
+      {
+        "service": "6b114f16b5a2227643d57ec4",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "clientName": "Juan Pérez",
+    "clientEmail": "juan.perez@gmail.com",
+    "date": "2026-12-04T00:00:00.000Z",
+    "time": 660,
+    "status": "pending",
+    "services": [
+      {
+        "service": "6b114f16b5a2227643d57ecb",
+        "quantity": 1
+      }
+    ]
+  },
+  {
     "clientName": "Lucía Fernández",
-    "clientEmail": "lucia.fernandez@example.com",
-    "date": "2026-12-05T10:00:00Z",
-    "time": 120,
-    "statusIndex": 1,
-    "items": [
-      { "serviceIndex": 0, "quantity": 1 },
-      { "serviceIndex": 6, "quantity": 1 }
+    "clientEmail": "lucia.fernandez@gmail.com",
+    "date": "2026-12-05T00:00:00.000Z",
+    "time": 600,
+    "status": "confirmed",
+    "services": [
+      {
+        "service": "6b114f16b5a2227643d57ec5",
+        "quantity": 1
+      },
+      {
+        "service": "6b114f16b5a2227643d57ec7",
+        "quantity": 1
+      }
     ]
   },
   {
-    "clientName": "Martín Gómez",
-    "clientEmail": "martin.gomez@example.com",
-    "date": "2026-12-05T14:30:00Z",
-    "time": 30,
-    "statusIndex": 1,
-    "items": [
-      { "serviceIndex": 7, "quantity": 1 }
+    "clientName": "Carlos Rodríguez",
+    "clientEmail": "carlos.rodriguez@gmail.com",
+    "date": "2026-12-06T00:00:00.000Z",
+    "time": 840,
+    "status": "pending",
+    "services": [
+      {
+        "service": "6b114f16b5a2227643d57ec8",
+        "quantity": 1
+      }
     ]
   },
   {
-    "clientName": "Sofía Castro",
-    "clientEmail": "sofia.castro@example.com",
-    "date": "2026-12-06T11:00:00Z",
-    "time": 110,
-    "statusIndex": 0,
-    "items": [
-      { "serviceIndex": 13, "quantity": 1 },
-      { "serviceIndex": 18, "quantity": 1 }
+    "clientName": "Sofía Martínez",
+    "clientEmail": "sofia.martinez@gmail.com",
+    "date": "2026-12-07T00:00:00.000Z",
+    "time": 570,
+    "status": "confirmed",
+    "services": [
+      {
+        "service": "6b114f16b5a2227643d57eca",
+        "quantity": 1
+      }
     ]
   },
   {
-    "clientName": "Alejandro Ruiz",
-    "clientEmail": "alejandro.ruiz@example.com",
-    "date": "2026-12-06T16:00:00Z",
-    "time": 100,
-    "statusIndex": 1,
-    "items": [
-      { "serviceIndex": 0, "quantity": 2 }
+    "clientName": "Diego López",
+    "clientEmail": "diego.lopez@gmail.com",
+    "date": "2026-12-08T00:00:00.000Z",
+    "time": 720,
+    "status": "cancelled",
+    "services": [
+      {
+        "service": "6b114f16b5a2227643d57ec9",
+        "quantity": 1
+      }
     ]
   },
   {
-    "clientName": "Valentina Méndez",
-    "clientEmail": "valentina.mendez@example.com",
-    "date": "2026-12-07T09:30:00Z",
-    "time": 180,
-    "statusIndex": 1,
-    "items": [
-      { "serviceIndex": 9, "quantity": 1 }
+    "clientName": "Valentina Romero",
+    "clientEmail": "valentina.romero@gmail.com",
+    "date": "2026-12-09T00:00:00.000Z",
+    "time": 630,
+    "status": "confirmed",
+    "services": [
+      {
+        "service": "6b114f16b5a2227643d57ecc",
+        "quantity": 1
+      }
     ]
   },
   {
-    "clientName": "Diego Herrera",
-    "clientEmail": "diego.herrera@example.com",
-    "date": "2026-12-07T15:00:00Z",
-    "time": 50,
-    "statusIndex": 2,
-    "items": [
-      { "serviceIndex": 4, "quantity": 1 }
+    "clientName": "Martín Sánchez",
+    "clientEmail": "martin.sanchez@gmail.com",
+    "date": "2026-12-10T00:00:00.000Z",
+    "time": 900,
+    "status": "pending",
+    "services": [
+      {
+        "service": "6b114f16b5a2227643d57ec6",
+        "quantity": 1
+      },
+      {
+        "service": "6b114f16b5a2227643d57ec9",
+        "quantity": 1
+      }
     ]
   },
   {
-    "clientName": "Camila Morales",
-    "clientEmail": "camila.morales@example.com",
-    "date": "2026-12-08T10:30:00Z",
-    "time": 120,
-    "statusIndex": 0,
-    "items": [
-      { "serviceIndex": 19, "quantity": 1 },
-      { "serviceIndex": 21, "quantity": 1 }
+    "clientName": "Camila Torres",
+    "clientEmail": "camila.torres@gmail.com",
+    "date": "2026-12-11T00:00:00.000Z",
+    "time": 780,
+    "status": "confirmed",
+    "services": [
+      {
+        "service": "6b114f16b5a2227643d57ecd",
+        "quantity": 1
+      }
     ]
   },
   {
-    "clientName": "Julián Silva",
-    "clientEmail": "julian.silva@example.com",
-    "date": "2026-12-08T17:00:00Z",
-    "time": 75,
-    "statusIndex": 1,
-    "items": [
-      { "serviceIndex": 1, "quantity": 1 }
-    ]
-  },
-  {
-    "clientName": "Paula Torres",
-    "clientEmail": "paula.torres@example.com",
-    "date": "2026-12-09T12:00:00Z",
-    "time": 105,
-    "statusIndex": 0,
-    "items": [
-      { "serviceIndex": 22, "quantity": 1 },
-      { "serviceIndex": 23, "quantity": 1 }
-    ]
-  },
-  {
-    "clientName": "Nicolás Vega",
-    "clientEmail": "nicolas.vega@example.com",
-    "date": "2026-12-09T18:00:00Z",
-    "time": 60,
-    "statusIndex": 1,
-    "items": [
-      { "serviceIndex": 0, "quantity": 1 }
+    "clientName": "Federico Díaz",
+    "clientEmail": "federico.diaz@gmail.com",
+    "date": "2026-12-12T00:00:00.000Z",
+    "time": 1020,
+    "status": "pending",
+    "services": [
+      {
+        "service": "6b114f16b5a2227643d57ec4",
+        "quantity": 1
+      },
+      {
+        "service": "6b114f16b5a2227643d57ecb",
+        "quantity": 1
+      }
     ]
   }
 ]

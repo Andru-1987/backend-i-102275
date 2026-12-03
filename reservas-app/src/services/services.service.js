@@ -53,6 +53,35 @@ export default class ServicesService {
     return services;
   }
 
+  async getPaginated({category,available,page=1,limit=10,sortBy='price',order='asc'} = {}){
+    const filter = {}
+
+    if(category !== undefined) filter.category = category
+    if(available !== undefined) filter.available = available
+
+    const safeLimit = Math.min(100,  Math.max(1, Number(limit)) || 10)
+    const safePage = Math.max(1,Number(page) || 1)
+
+    const resultServices = await this.servicesRepository.getPaginated(
+      {filter, page: safePage, limit: safeLimit, sortBy, order}
+    )
+
+    return {
+      services: resultServices.docs,
+      pagination: {
+        total: resultServices.totalDocs,
+        page: resultServices.page,
+        limit: resultServices.limit,
+        totalPages: resultServices.totalPages,
+        hasPrevPage: resultServices.hasPrevPage,
+        hasNextPage: resultServices.hasNextPage
+      }
+    }
+
+
+  }
+
+
   async getServiceById(id) {
     return await this.servicesRepository.getById(id);
   }

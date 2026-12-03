@@ -1,5 +1,7 @@
 import { Schema, model } from 'mongoose'
 import allowedCategories from '../config/constants.js'
+import mongoosePaginate from 'mongoose-paginate-v2'
+
 
 // categorias puede tener mi servicios?
 
@@ -54,5 +56,7 @@ serviceSchema.pre("save", function() {
 })
 
 
+serviceSchema.plugin(mongoosePaginate)
+serviceSchema.index({category: 1, available: 1})
 
 export default model('Service', serviceSchema)
